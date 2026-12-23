@@ -1,10 +1,40 @@
 import { useRef } from 'react';
 import { formatMoney, getPrice } from '../utils/price';
+import { descriptionLines, stampsForProduct } from '../config/menu-settings';
 
-export default function ProductCard({ product, theme, onOpen, onAdd, index = 0 }) {
+export default function ProductCard({ product, theme, menuCfg, onOpen, onAdd, index = 0 }) {
 	const price = getPrice(product);
 	const agotado = theme.showStock && product.stock <= 0;
 	const innerRef = useRef(null);
+
+	/* ---------------------------------------------------------------
+	   Opciones de la pestaña "Productos" del admin.
+	   Si el comercio no configuró nada, cfg === null y la tarjeta se
+	   comporta EXACTAMENTE como antes.
+	   --------------------------------------------------------------- */
+	const cfg = menuCfg && menuCfg.configured ? menuCfg : null;
+	const vista = cfg ? cfg.products.view : 'mixed';
+	const esDelivery = !!cfg && cfg.menuStyle === 'delivery';
+	const lineas = cfg ? descriptionLines(cfg) : null;
+	const alinearPrecio = cfg
+		? { left: 'flex-start', center: 'center', right: 'flex-end' }[cfg.products.price]
+		: null;
+	const sellos = cfg ? stampsForProduct(cfg, product) : [];
+	const unidadNegrilla = cfg
+		? cfg.products.unitName === 'boldAlways'
+			|| (cfg.products.unitName === 'boldGrid' && vista !== 'list')
+		: false;
+
+	/* "Sin descripción" la oculta; 1 o 2 líneas la recortan */
+	const mostrarDesc = product.description && (lineas === null || lineas > 0);
+	const estiloDesc = lineas
+		? {
+			display: '-webkit-box',
+			WebkitLineClamp: lineas,
+			WebkitBoxOrient: 'vertical',
+			overflow: 'hidden',
+		}
+		: undefined;
 
 	// Inclinación 3D siguiendo al cursor (se escribe directo al DOM, sin re-render)
 	function handleMove(event) {
@@ -28,8 +58,9 @@ export default function ProductCard({ product, theme, onOpen, onAdd, index = 0 }
 
 	return (
 		<article
-			className={`mdx-card ${agotado ? 'is-out' : ''}`}
+			className={`mdx-card mdx-card--${vista} ${agotado ? 'is-out' : ''}`}
 			data-reveal
+			data-mdx-view={vista}
 			style={{ '--i': index % 12 }}
 			onPointerMove={handleMove}
 			onPointerLeave={handleLeave}
@@ -56,12 +87,43 @@ export default function ProductCard({ product, theme, onOpen, onAdd, index = 0 }
 
 				<div className="mdx-card__body">
 					<h3 className="mdx-card__title">{product.name}</h3>
-					{product.description ? <p className="mdx-card__desc">{product.description}</p> : null}
+					{mostrarDesc ? (
+						<p className="mdx-card__desc" style={estiloDesc}>
+							{product.description}
+						</p>
+					) : null}
+
+					{/* Sellos: solo los que le tocan a ESTE plato según las
+					    palabras clave de la pestaña Sellos del admin. */}
+					{sellos.length ? (
+						<div className="mdx-card__stamps">
+							{sellos.map(s => (
+								<span
+									className="mdx-stamp"
+									key={s.name}
+									style={s.color ? { background: s.color } : undefined}
+								>
+									{s.name}
+								</span>
+							))}
+						</div>
+					) : null}
 
 					<div className="mdx-card__foot">
-						<div className="mdx-card__meta">
+						<div
+							className="mdx-card__meta"
+							style={alinearPrecio ? { justifyContent: alinearPrecio } : undefined}
+						>
 							{theme.showPrices ? (
 								<span className="mdx-card__price">{formatMoney(price)}</span>
+							) : null}
+							{product.unit ? (
+								<span
+									className="mdx-card__unit"
+									style={unidadNegrilla ? { fontWeight: 700 } : undefined}
+								>
+									{product.unit}
+								</span>
 							) : null}
 							{theme.showCodes && product.code ? (
 								<span className="mdx-card__code">{product.code}</span>
@@ -71,16 +133,20 @@ export default function ProductCard({ product, theme, onOpen, onAdd, index = 0 }
 						{onAdd && !agotado ? (
 							<button
 								type="button"
-								className="mdx-add"
+								className={`mdx-add ${esDelivery ? 'mdx-add--wide' : ''}`}
 								aria-label={`Agregar ${product.name}`}
 								onClick={event => {
 									event.stopPropagation();
 									onAdd(product, 1);
 								}}
 							>
-								<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
-									<path d="M12 5v14M5 12h14" />
-								</svg>
+								{esDelivery ? (
+									'AGREGAR'
+								) : (
+									<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+										<path d="M12 5v14M5 12h14" />
+									</svg>
+								)}
 							</button>
 						) : null}
 					</div>

@@ -1,8 +1,39 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { formatMoney, getPrice } from '../utils/price';
 
-export default function CartBar({ cart, theme, commerce }) {
+/* Etiquetas y tipo de cada dato del cliente (pestaña "Registro de
+   clientes" del admin). Si el admin manda un código que no está aquí,
+   se dibuja como texto normal con el nombre que venga. */
+const CAMPOS = {
+	name: { label: 'Nombre', type: 'text', placeholder: 'Tu nombre' },
+	phone: { label: 'Teléfono', type: 'tel', placeholder: '0990000000' },
+	email: { label: 'Correo', type: 'email', placeholder: 'correo@ejemplo.com' },
+	table: { label: 'Número de mesa', type: 'text', placeholder: 'Ej: 12' },
+	notes: { label: 'Observaciones', type: 'text', placeholder: 'Algo que debamos saber' },
+};
+
+export default function CartBar({ cart, theme, commerce, menuCfg }) {
 	const [open, setOpen] = useState(false);
+	const [datos, setDatos] = useState({});
+	const [tocado, setTocado] = useState(false);
+
+	/* Campos que el comercio decidió mostrar. Sin configuración, la lista
+	   queda vacía y el carrito funciona igual que antes. */
+	const campos = useMemo(() => {
+		if (!menuCfg || !menuCfg.configured) return [];
+		return (menuCfg.registerFields || [])
+			.filter(f => f && f.visible)
+			.map(f => ({
+				code: f.code,
+				required: !!f.required,
+				label: f.name || (CAMPOS[f.code] && CAMPOS[f.code].label) || f.code,
+				type: (CAMPOS[f.code] && CAMPOS[f.code].type) || 'text',
+				placeholder: (CAMPOS[f.code] && CAMPOS[f.code].placeholder) || '',
+			}));
+	}, [menuCfg]);
+
+	const faltantes = campos.filter(f => f.required && !String(datos[f.code] || '').trim());
+
 	if (!cart.count) return null;
 
 	function buildMessage() {
@@ -16,12 +47,24 @@ export default function CartBar({ cart, theme, commerce }) {
 			if (item.note) lines.push(`   (${item.note})`);
 		});
 		lines.push('', `TOTAL: ${formatMoney(cart.total)}`);
+
+		/* Datos del cliente configurados en el admin */
+		const conValor = campos.filter(f => String(datos[f.code] || '').trim());
+		if (conValor.length) {
+			lines.push('', '— Mis datos —');
+			conValor.forEach(f => lines.push(`${f.label}: ${String(datos[f.code]).trim()}`));
+		}
+
 		if (commerce && commerce.name) lines.push('', `— ${commerce.name}`);
 		return lines.join('\n');
 	}
 
 	function send() {
-		const phone = (theme.whatsapp || '').replace(/\D/g, '');
+		if (faltantes.length) {
+			setTocado(true);
+			return;
+		}
+		const phone = (theme.whatsapp || (commerce && commerce.whatsappNumber) || '').replace(/\D/g, '');
 		const text = encodeURIComponent(buildMessage());
 		const url = phone
 			? `https://wa.me/${phone}?text=${text}`
@@ -66,6 +109,40 @@ export default function CartBar({ cart, theme, commerce }) {
 								</div>
 							))}
 						</div>
+
+						{/* ---- Registro de clientes (configurado en el admin) ---- */}
+						{campos.length ? (
+							<div className="mdx-sheet__form">
+								<p className="mdx-sheet__formTitle">Tus datos</p>
+								{campos.map(f => {
+									const valor = datos[f.code] || '';
+									const falta = tocado && f.required && !String(valor).trim();
+									return (
+										<label className="mdx-field" key={f.code}>
+											<span>
+												{f.label}
+												{f.required ? <i className="mdx-req">*</i> : null}
+											</span>
+											<input
+												className={`mdx-input ${falta ? 'is-error' : ''}`}
+												type={f.type}
+												value={valor}
+												placeholder={f.placeholder}
+												onChange={e =>
+													setDatos(d => ({ ...d, [f.code]: e.target.value }))
+												}
+											/>
+										</label>
+									);
+								})}
+								{tocado && faltantes.length ? (
+									<p className="mdx-sheet__error">
+										Completa los campos marcados con *
+									</p>
+								) : null}
+							</div>
+						) : null}
+
 						<div className="mdx-sheet__foot">
 							<button type="button" className="mdx-link" onClick={cart.clear}>
 								Vaciar
