@@ -2071,3 +2071,470 @@ h3 {
 		height: 96px;
 	}
 }
+/* =====================================================================
+ * Pegar al FINAL de src/styles/global.css
+ * ---------------------------------------------------------------------
+ * Solo agrega reglas nuevas. No modifica ni pisa nada de lo que ya
+ * tienes: todo cuelga de clases/atributos que antes no existían.
+ * ===================================================================== */
+
+/* ---------- vista LISTADO (admin: "Solo listado") ---------- */
+.mdx-grid--list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mdx-grid--list .mdx-card__inner {
+	align-items: stretch;
+	display: flex;
+	flex-direction: row;
+}
+
+.mdx-grid--list .mdx-card__media {
+	flex: 0 0 108px;
+	height: auto;
+	min-height: 108px;
+	width: 108px;
+}
+
+.mdx-grid--list .mdx-card__media img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.mdx-grid--list .mdx-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+/* ---------- vista CUADRÍCULA (admin: "Solo cuadrícula") ---------- */
+.mdx-grid--grid .mdx-card__inner {
+	display: block;
+}
+
+/* ---------- posición del precio ---------- */
+.mdx-card__meta {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	min-width: 0;
+	width: 100%;
+}
+
+/* ---------- unidad del producto ---------- */
+.mdx-card__unit {
+	color: var(--mdx-muted, #8b97a8);
+	font-size: 0.78em;
+}
+
+/* ---------- sellos ---------- */
+.mdx-card__stamps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin: 6px 0 2px;
+}
+
+.mdx-stamp {
+	background: var(--mdx-accent, #10b981);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	padding: 4px 8px;
+}
+
+/* ---------- mensaje de bienvenida ---------- */
+.mdx-welcome {
+	color: var(--mdx-muted, #8b97a8);
+	font-size: 14px;
+	margin: 14px auto 0;
+	max-width: 900px;
+	padding: 0 16px;
+	text-align: center;
+}
+
+/* ---------- tipografía elegida en el admin ---------- */
+:root[data-mdx-view] body,
+.mdx-app {
+	font-family: var(--mdx-font, inherit);
+}
+
+/* =====================================================================
+ * Registro de clientes dentro del carrito
+ * ===================================================================== */
+.mdx-sheet__form {
+	border-top: 1px solid var(--mdx-border, #e3e9ec);
+	margin-top: 10px;
+	padding-top: 12px;
+}
+
+.mdx-sheet__formTitle {
+	font-size: 13px;
+	font-weight: 700;
+	margin: 0 0 8px;
+}
+
+.mdx-field {
+	display: block;
+	margin-bottom: 8px;
+}
+
+.mdx-field > span {
+	color: var(--mdx-muted, #8b97a8);
+	display: block;
+	font-size: 11px;
+	margin-bottom: 3px;
+}
+
+.mdx-req {
+	color: #e11d48;
+	font-style: normal;
+	margin-left: 2px;
+}
+
+.mdx-input.is-error {
+	border-color: #e11d48;
+}
+
+.mdx-sheet__error {
+	color: #e11d48;
+	font-size: 11.5px;
+	margin: 4px 0 0;
+}
+
+/* =====================================================================
+ * PORTADA (hero): deja de ser negra y toma el color configurado
+ * ---------------------------------------------------------------------
+ * Solo aplica cuando el comercio configuró su menú: el atributo
+ * data-mdx-view lo pone applyMenuSettings(). Sin configuración, la
+ * portada queda exactamente como está hoy.
+ * ===================================================================== */
+:root[data-mdx-view] .mdx-hero {
+	background: linear-gradient(
+		165deg,
+		var(--mdx-primary, #047857) 0%,
+		var(--mdx-primary-deep, #021f16) 100%
+	);
+}
+
+/* la foto se mezcla con el color en vez de taparlo de negro */
+:root[data-mdx-view] .mdx-hero__photo {
+	opacity: 0.38;
+}
+
+:root[data-mdx-view] .mdx-hero__scrim {
+	background: linear-gradient(
+		180deg,
+		rgba(var(--mdx-primary-rgb, 4, 120, 87), 0.25) 0%,
+		rgba(var(--mdx-primary-rgb, 4, 120, 87), 0.78) 55%,
+		var(--mdx-primary-deep, #021f16) 100%
+	);
+}
+
+:root[data-mdx-view] .mdx-hero__glow {
+	background: radial-gradient(
+		circle at 50% 0%,
+		rgba(var(--mdx-primary-rgb, 4, 120, 87), 0.55),
+		transparent 65%
+	);
+}
+
+/* el chip activo de categorías y el botón + usan el color elegido */
+:root[data-mdx-view] .mdx-chip.is-active {
+	background: var(--mdx-primary, #047857);
+	border-color: var(--mdx-primary, #047857);
+	color: var(--mdx-bar-text, #fff);
+}
+
+:root[data-mdx-view] .mdx-add,
+:root[data-mdx-view] .mdx-cartbar,
+:root[data-mdx-view] .mdx-btn {
+	background: var(--mdx-accent, var(--mdx-primary, #047857));
+	color: var(--mdx-bar-text, #fff);
+}
+
+/* ya no hay barra inferior: se devuelve el espacio */
+.mdx-footer {
+	padding-bottom: 24px;
+}
+
+.mdx-cartbar {
+	bottom: 18px;
+}
+
+/* =====================================================================
+ * Redes sociales y su código QR
+ * ===================================================================== */
+.mdx-social {
+	margin: 28px auto 8px;
+	max-width: 900px;
+	padding: 0 16px;
+	text-align: center;
+}
+
+.mdx-social__title {
+	font-size: 14px;
+	font-weight: 700;
+	margin: 0 0 10px;
+}
+
+.mdx-social__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+}
+
+.mdx-social__btn {
+	align-items: center;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 4px 12px rgba(15, 42, 68, 0.18);
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	height: 42px;
+	justify-content: center;
+	transition: transform 0.15s;
+	width: 42px;
+}
+
+.mdx-social__btn:hover {
+	transform: translateY(-2px);
+}
+
+.mdx-social__hint {
+	color: var(--mdx-muted, #8b97a8);
+	font-size: 11.5px;
+	margin: 10px 0 0;
+}
+
+/* ---------- ventana del QR ---------- */
+.mdx-qr {
+	align-items: center;
+	background: rgba(8, 15, 26, 0.6);
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	left: 0;
+	padding: 18px;
+	position: fixed;
+	right: 0;
+	top: 0;
+	z-index: 90;
+}
+
+.mdx-qr__card {
+	background: var(--mdx-surface, #fff);
+	border-radius: 18px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+	max-width: 320px;
+	padding: 22px 20px 18px;
+	position: relative;
+	text-align: center;
+	width: 100%;
+}
+
+.mdx-qr__close {
+	background: transparent;
+	border: 0;
+	color: var(--mdx-muted, #8b97a8);
+	cursor: pointer;
+	font-size: 24px;
+	line-height: 1;
+	position: absolute;
+	right: 10px;
+	top: 8px;
+}
+
+.mdx-qr__ico {
+	align-items: center;
+	border-radius: 50%;
+	color: #fff;
+	display: inline-flex;
+	height: 38px;
+	justify-content: center;
+	margin-bottom: 6px;
+	width: 38px;
+}
+
+.mdx-qr__card strong {
+	display: block;
+	font-size: 15px;
+	margin-bottom: 10px;
+}
+
+.mdx-qr__img {
+	background: #fff;
+	border: 1px solid var(--mdx-border, #e3e9ec);
+	border-radius: 10px;
+	display: block;
+	height: auto;
+	margin: 0 auto;
+	padding: 6px;
+	width: 200px;
+}
+
+.mdx-qr__url {
+	color: var(--mdx-muted, #8b97a8);
+	font-size: 11px;
+	margin: 10px 0 12px;
+	overflow-wrap: anywhere;
+}
+
+/* =====================================================================
+ * ESTILO 2 · DELIVERY / APP
+ * ---------------------------------------------------------------------
+ * Se activa con data-mdx-style="delivery". El estilo 1 ("classic") no
+ * toca nada: si el comercio no eligió, todo queda como estaba.
+ * ===================================================================== */
+.mdx-app--style-delivery .mdx-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 18px;
+}
+
+.mdx-app--style-delivery .mdx-card__inner {
+	background: var(--c-surface, #fff);
+	border: 1px solid var(--c-border, #e7e5e4);
+	border-radius: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.mdx-app--style-delivery .mdx-card__media {
+	border-radius: 0;
+	flex: none;
+	height: 160px;
+	transform: none;
+	width: 100%;
+}
+
+.mdx-app--style-delivery .mdx-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 14px 14px;
+}
+
+.mdx-app--style-delivery .mdx-card__title {
+	border-bottom: 0;
+	font-size: 15.5px;
+	padding-bottom: 0;
+}
+
+.mdx-app--style-delivery .mdx-card__foot {
+	align-items: stretch;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.mdx-app--style-delivery .mdx-card__meta {
+	align-items: baseline;
+	flex-direction: row;
+}
+
+.mdx-app--style-delivery .mdx-card__price {
+	font-size: 21px;
+}
+
+/* el botón "+" pasa a ser una barra AGREGAR */
+.mdx-add--wide {
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 700;
+	height: 38px;
+	letter-spacing: 0.1em;
+	width: 100%;
+}
+
+.mdx-app--style-delivery .mdx-add--wide {
+	background: var(--mdx-accent, var(--c-primary, #10b981));
+	color: var(--mdx-bar-text, #fff);
+}
+
+@media (max-width: 600px) {
+	.mdx-app--style-delivery .mdx-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
+	}
+
+	.mdx-app--style-delivery .mdx-card__media {
+		height: 118px;
+	}
+
+	.mdx-app--style-delivery .mdx-card__title {
+		font-size: 13.5px;
+	}
+
+	.mdx-app--style-delivery .mdx-card__price {
+		font-size: 17px;
+	}
+}
+
+/* =====================================================================
+ * FILTRO POR SELLOS
+ * ===================================================================== */
+.mdx-sellos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+	padding: 0 0 8px;
+}
+
+.mdx-sello {
+	background: transparent;
+	border: 1.5px solid var(--c-border, #e7e5e4);
+	border-radius: 999px;
+	color: var(--c-muted, #78716c);
+	cursor: pointer;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	padding: 5px 12px;
+	text-transform: uppercase;
+	transition: transform 0.15s ease;
+}
+
+.mdx-sello:hover {
+	transform: translateY(-1px);
+}
+
+.mdx-sello.is-active {
+	background: var(--c-text, #1c1917);
+	border-color: var(--c-text, #1c1917);
+	color: var(--c-bg, #fff);
+}
+
+/* =====================================================================
+ * HORARIO POR CATEGORÍA
+ * ===================================================================== */
+.mdx-horario {
+	color: var(--c-muted, #78716c);
+	font-size: 11.5px;
+	font-style: italic;
+	margin: 0 0 22px;
+	text-align: center;
+}
+
+.mdx-section__hora {
+	color: var(--c-muted, #78716c);
+	font-size: 10px;
+	font-style: normal;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
